@@ -9,6 +9,7 @@ import "models.proto";
 message Command {
   message PlaySong {
     models.GameplayParameters gameplay_parameters = 1;
+    int32 countdown_ms = 2; // 0 starts normally, anything else pauses the player with a countdown before starting
   }
 
   message ModifyGameplay {
