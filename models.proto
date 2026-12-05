@@ -102,6 +102,7 @@ message GameplayParameters {
   bool disable_custom_notes_on_stream = 9;
   bool use_sync = 10; // Matches only
   int32 target = 11; // Qualifiers only
+  int32 countdown_ms = 12; // Matches only. 0 starts normally, anything else pauses the player with a countdown before starting
 }
 
 message Map {
