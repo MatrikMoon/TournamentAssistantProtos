@@ -221,6 +221,14 @@ message Response {
     models.ReplayRecording replay = 2;
   }
 
+  message SubmitSaber {
+    string message = 1;
+    string saber_guid = 2;
+    // True once the server has the saber, either because the last chunk arrived or because it was already stored. No more chunks need to be sent then
+    bool complete = 3;
+    string download_url = 4;
+  }
+
   message GetReplays {
     repeated models.ReplayRecording replays = 1;
     int32 total_count = 2;
@@ -283,5 +291,6 @@ message Response {
     SubmitReplay submit_replay = 40;
     GetReplays get_replays = 41;
     DeleteReplay delete_replay = 42;
+    SubmitSaber submit_saber = 43;
   }
 }

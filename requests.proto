@@ -466,6 +466,19 @@ message Request {
     string replay_guid = 2;
   }
 
+  // A custom saber file (.saber, .whacker or .qsaber) a player shares with their replays. Sent in chunks like replays.
+  // saber_guid is derived from the SHA-256 of the file (TournamentAssistantShared.Sabers.SaberGuid), so a client can name the saber
+  // before uploading it and the same file is only ever stored once. Anyone can download it from /api/sabers/{saber_guid}
+  message SubmitSaber {
+    string upload_id = 1;
+    string saber_guid = 2;
+    string file_name = 3;
+    int32 chunk_index = 4;
+    int32 chunk_count = 5;
+    int64 total_size = 6;
+    bytes data = 7;
+  }
+
   // This message is used by the dedicated POST /bks/tournaments REST route.
   // It is intentionally not part of the general packet oneof.
   message CreateBKTournament {
@@ -574,5 +587,6 @@ message Request {
     SubmitReplay submit_replay = 78;
     GetReplays get_replays = 79;
     DeleteReplay delete_replay = 80;
+    SubmitSaber submit_saber = 81;
   }
 }
