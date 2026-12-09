@@ -3,8 +3,7 @@ package proto.replay;
 
 option csharp_namespace = "TournamentAssistantShared.Models.Replay";
 
-// TournamentAssistant's live-replay payload. The event model intentionally mirrors
-// ScoreSaber Ludus v1 so viewers can share the same replay ingestion pipeline.
+// TournamentAssistant's live-replay payload.
 message ReplayStreamPacket {
   string stream_id = 1;
   string connection_id = 2;
@@ -26,8 +25,8 @@ message ReplayStreamStart {
   int64 server_start_time_unix_ms = 10;
   string game_session_id = 11;
   StreamReplayMetadata replay_metadata = 13;
-  // Optional, bounded start-of-stream data. The wire shape intentionally
-  // matches ScoreSaber Ludus so viewers can reuse its extension decoders.
+  // Optional, bounded start-of-stream data, by id: ta.play-settings, ta.hsv-profile and ta:saber.
+  // Viewers ignore ids they don't know.
   repeated ReplayExtension replay_extensions = 14;
 }
 
